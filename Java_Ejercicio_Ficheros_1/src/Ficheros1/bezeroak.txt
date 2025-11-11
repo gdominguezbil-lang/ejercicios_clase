@@ -1,0 +1,5 @@
+123A:Glenn:Sanchez:41110.0
+456B:Aaron:Martínez:7000.0
+789C:Javier:Bilbao:1.2121212E7
+453M:Moises:Lopez:1.2122111212121E13
+230A:Miren:Arizona:111.0
