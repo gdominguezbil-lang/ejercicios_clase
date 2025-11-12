@@ -63,7 +63,7 @@ public class Nutricionista {
 				System.out.println("---------------------------------------------------------\n¡BIENVENIDO AL PROGRAMA DEL NUTRICIONISMO! \n [1]++++Buscar alimentos por tipo++++ \n [2]++++Media de calorias por tipo++++ "
 						+ "\n [3]++++Cantidad de alimentos por tipo++++ \n [4]++++Valores nutricionales de cierto alimento en cierto estado++++ \n [5]++++Mostrar valores nutricionales"
 						+ "de cierto alimento segun el estado++++ \n [6]++++Guardar++++ \n [7]++++Salir++++");
-				numeritos = scanNumeritos.nextInt();
+				numeritos = Integer.parseInt(scanNumeritos.nextLine());
 				switch(numeritos) {
 				case 1: 
 					buscarPorTipo(scanNumeritos, aNombre, aEstado, aCalorias, aGrasas, aProteinas, aCarbohidratos, aTipo, cantidadAlimentos);
@@ -136,7 +136,7 @@ public class Nutricionista {
 		String comprueba;
 		String comprueba2 = "";
 		System.out.println("Introduce el nombre del tipo de alimento que desea buscar: ");
-		introd = scanNumeritos.next();
+		introd = scanNumeritos.nextLine();
 		for(int i = 0; i < cantidad; i++) {
 			if(tipo[i].equalsIgnoreCase(introd)) {
 				comprueba = nombre[i];
@@ -156,7 +156,7 @@ public class Nutricionista {
 		Double caloriasMedia = 0.0;
 		int cont = 0;
 		System.out.println("De que tipo de alimento quieres buscar para sacar una media de calorías?");
-		introd = scanNumeritos.next();
+		introd = scanNumeritos.nextLine();
 		for(int i = 0; i < cantidad; i++) {
 			if(tipo[i].equalsIgnoreCase(introd)) {
 				caloriasMedia = caloriasMedia + calorias[i];
@@ -173,7 +173,7 @@ public class Nutricionista {
 		String introd;
 		int cantidadDeAlimentosQue = 0;
 		System.out.println("Introduce el nombre del tipo de alimento que desea saber su cantidad: ");
-		introd = scanNumeritos.next();
+		introd = scanNumeritos.nextLine();
 		for(int i = 0; i < cantidad; i++) {
 			if(tipo[i].equalsIgnoreCase(introd)) {
 				cantidadDeAlimentosQue++;
@@ -190,9 +190,9 @@ public class Nutricionista {
 		boolean hayONoTexto = false;
 		int posicion = 0;
 		System.out.println("Introduzca el alimento que desees: ");
-		alimentoIntrod = scanNumeritos.next();
+		alimentoIntrod = scanNumeritos.nextLine();
 		System.out.println("Ahora, introduzca el estado en el eque desees que esté:");
-		estadoIntrod = scanNumeritos.next();
+		estadoIntrod = scanNumeritos.nextLine();
 		for(int i = 0; i < cantidad; i++) {
 			if(nombre[i].equalsIgnoreCase(alimentoIntrod)) {
 				if(estado[i].equalsIgnoreCase(estadoIntrod)) {
@@ -215,7 +215,7 @@ public class Nutricionista {
 	public static void segunEstado(Scanner scanNumeritos, String[] nombre, String[] estado, Double[] calorias, Double[] grasas, Double[] proteinas, Double[] carbohidratos, String[] tipo, int cantidad) {
 		String alimentoIntrod;
 		System.out.println("Introduzca el nombre del animento del que quieras ver su valor nutricional: ");
-		alimentoIntrod = scanNumeritos.next();
+		alimentoIntrod = scanNumeritos.nextLine();
 		for(int i = 0; i < cantidad; i++) {
 			if(nombre[i].equalsIgnoreCase(alimentoIntrod)){
 				System.out.println("Los valores nutricionales de " + nombre[i] + " en el estado de: " + estado[i] + " son: \nCalorías: " + calorias[i] + "\nGrasas: " + grasas[i] + "\nProteinas: " + proteinas[i] +
