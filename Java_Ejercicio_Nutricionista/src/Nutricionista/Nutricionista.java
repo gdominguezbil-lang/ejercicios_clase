@@ -102,7 +102,7 @@ public class Nutricionista {
 			
 			
 			} catch (FileNotFoundException e) {
-				e.printStackTrace();
+				System.out.println("no se encontro el fichero manin");;
 			
 			}
 		System.out.println("¡Gracias por usar el programa de Nutricionismo!");
