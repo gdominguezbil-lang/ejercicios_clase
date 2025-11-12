@@ -60,7 +60,7 @@ public class Nutricionista {
 			Scanner scanNumeritos = new Scanner(System.in);
 			
 			do {
-				System.out.println("---------------------------------------------------------\n¡BIENVENIDO AL PROGRAMA DEL NUTRICIONISMO! \n [1]++++Buscar alimentos por tipo++++ \n [2]++++Media de calorias por tipo++++ "
+				System.out.println("---------------------------------------------------------\n¡BIENVENIDO AL PROGRAMA DE NUTRICIONISMO! \n [1]++++Buscar alimentos por tipo++++ \n [2]++++Media de calorias por tipo++++ "
 						+ "\n [3]++++Cantidad de alimentos por tipo++++ \n [4]++++Valores nutricionales de cierto alimento en cierto estado++++ \n [5]++++Mostrar valores nutricionales"
 						+ "de cierto alimento segun el estado++++ \n [6]++++Guardar++++ \n [7]++++Salir++++");
 				numeritos = Integer.parseInt(scanNumeritos.nextLine());
