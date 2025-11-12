@@ -136,6 +136,9 @@ leche de burra;fresca;42.0;1.7;1.5;5.8;lacteo
 leche de cabra;fresca;68.0;3.6;4.4;4.5;lacteo
 leche de mujer;fresca;68.0;1.5;3.8;6.9;lacteo
 leche de hombre;fresquisima;69.9;1.5;3.8;6.0;lacteo?
+leche de hombre;mala;69.9;1.5;3.8;6.7;lacteo?
+chele;fresquisima;69.9;1.5;4.1;6.0;lacteo?
+leche de daymer;pasada;67.9;2.0;4.1;6.7;lacteo?
 leche deoveja;fresca;86.0;5.6;5.5;5.7;lacteo
 leche de vaca;fresca;68.0;3.5;3.8;5.0;lacteo
 leche de vaca;desnatada;36.0;3.6;0.1;4.9;lacteo
@@ -159,7 +162,7 @@ queso roquefort;natural;393.0;23.4;33.6;2.5;lacteo
 queso semigraso;natural;253.0;36.2;9.9;3.0;lacteo
 queso villalon;natural;450.0;17.5;46.0;1.9;lacteo
 requeson miraflores;natural;150.0;8.7;12.1;4.8;lacteo
-yogur;natural;62.0;3.8;3.5;4.3;lacteo
+yogur;natural;62.0;3.8;3.5;4.3;lacteo.
 Huevo entero;Crudo;155.0;13.6;10.9;0.55;huevo
 Huevo;Escalfado;154.0;12.2;11.3;0.6;huevo
 Huevo;Frito;220.0;13.6;17.5;2.0;huevo

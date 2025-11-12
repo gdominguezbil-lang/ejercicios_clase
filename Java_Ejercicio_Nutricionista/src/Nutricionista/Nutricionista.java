@@ -1,6 +1,7 @@
 package Nutricionista;
 
 import java.io.*;
+import java.util.Arrays;
 import java.util.Locale;
 import java.util.Scanner;
 
@@ -62,7 +63,7 @@ public class Nutricionista {
 			do {
 				System.out.println("---------------------------------------------------------\n¡BIENVENIDO AL PROGRAMA DE NUTRICIONISMO! \n [1]++++Buscar alimentos por tipo++++ \n [2]++++Media de calorias por tipo++++ "
 						+ "\n [3]++++Cantidad de alimentos por tipo++++ \n [4]++++Valores nutricionales de cierto alimento en cierto estado++++ \n [5]++++Mostrar valores nutricionales"
-						+ "de cierto alimento segun el estado++++ \n [6]++++Guardar++++ \n [7]++++Salir++++");
+						+ "de cierto alimento segun el estado++++ \n [6]++++Guardar++++ \n [7]++++3 alimentos con menos calorias por tipo++++ \n [8]++++Salir++++");
 				numeritos = Integer.parseInt(scanNumeritos.nextLine());
 				switch(numeritos) {
 				case 1: 
@@ -90,13 +91,17 @@ public class Nutricionista {
 				break;
 				
 				case 7:
+					menosDelTipo(scanNumeritos, aNombre, aCalorias, aTipo, aEstado, cantidadAlimentos);
+					break;
+				
+				case 8:
 					System.out.println("Saliendo...");
 					break;
 				
 				default:
 					System.out.println("Introduzca una opción del menú válido");
 					}
-				}while (numeritos != 7);
+				}while (numeritos != 8);
 			
 			
 			
@@ -222,5 +227,59 @@ public class Nutricionista {
 						"\nCarbohidratos: " + carbohidratos[i] + "\nTipo: " + tipo[i]);
 			}
 		}
+	}
+	
+	/*
+	 * Este es un ejercicio extra hecho por mi, basándome en el ejercicio del reto de decir cuales son los 3 *algo* con menos *algo*, en este caso
+	 * se trata de cuales son los alimentos con menos calorías dependiendo del tipo, para esto usaré un arrays.sort y luego comprobaré para conseguir las posiciones
+	 * al igual que lo he hecho en el ejercicio del reto. Se hace un conteo de cuantos alimentos hay y luego le buscan cuales son los que menos calorias tiene.
+	 * El unico problema con este ejercicio es que no tiene en cuenta el estado, y solo tiene en cuenta el tipo, asi que en caso de que las calorías varien
+	 * por el estado, el que será contado es el que antes este en la lista
+	 */
+	
+	public static void menosDelTipo(Scanner scanNumeritos, String[] nombre, Double[] calorias, String[] tipo, String[] estado, int cantidad) {
+		String introd = "";
+		String anterior = "";
+		int cont = 0;
+		int alim1 = -1;
+		int alim2 = -1;
+		int alim3 = -1;
+		int j = 0;
+		System.out.println("Introduce cuál tipo de alimentos quieres y te mostraré los 3 con menos calorias");
+		introd = scanNumeritos.nextLine();
+		
+		
+		for(int i = 0; i < cantidad; i++) {
+			if(introd.equalsIgnoreCase(tipo[i])) {
+				anterior = nombre[i];
+				if(!anterior.equalsIgnoreCase(nombre[i-1])) {
+					cont++;
+				}
+			}
+		}
+		anterior = "";
+		Double[] caloriass = new Double[cont];
+		for(int i = 0; i < cantidad; i++) {
+			if(introd.equalsIgnoreCase(tipo[i])) {
+				anterior = nombre[i];
+				if(!anterior.equalsIgnoreCase(nombre[i-1])) {
+					caloriass[j] = calorias[i];
+					j++;
+				}
+			}
+		}
+		Arrays.sort(caloriass);
+		for(int i = 0; i < cantidad; i++) {
+			if(calorias[i] == caloriass[0]) {
+				alim1 = i;
+			} else if(calorias[i] == caloriass[1]) {
+				alim2 = i;
+			} else if(calorias[i] == caloriass[2]) {
+				alim3 = i;
+			}
+		}
+		System.out.println("\nLos tres alimentos del tipo [" + introd + "] son: \n" + "==================================\n"
+		+ nombre[alim1] + ": " + caloriass[0] + "\n" + nombre[alim2] + ": " + caloriass[1] + "\n" + 
+		nombre[alim3] + ": " + caloriass[2] + "\n");
 	}
 }
